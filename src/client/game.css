@@ -1,0 +1,451 @@
+/* ==========================================================================
+   RESET & MAXIMUM CANVAS WORKSPACE
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  font-family: "Quicksand", "Segoe UI", sans-serif;
+}
+
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: #f2f7ff;
+}
+
+/* Base structural panel rule */
+.floating-panel {
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 3px solid #1a2b4c;
+  box-shadow: 2px 2px 0 #1a2b4c;
+  transition: all 0.2s ease;
+}
+
+/* Compact Navbar */
+.top-navbar {
+  height: 48px; /* Slimmed down height */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background-color: #87c4ff;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #1a2b4c;
+}
+
+/* Styled Action Buttons (Submit Twist) */
+.nav-btn {
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  border: 3px solid #1a2b4c;
+  background-color: #ffdf85;
+  box-shadow: 2px 2px 0 #1a2b4c;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.nav-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #1a2b4c;
+}
+.nav-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #1a2b4c;
+}
+
+/* ==========================================================================
+   THE UNIFIED SUB-TOOLBAR (Mobile/Tablet Floating Viewports)
+   ========================================================================== */
+.sub-toolbar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 8px;
+  gap: 6px;
+  background-color: #a4cfff;
+  flex-shrink: 0;
+  overflow-x: auto; 
+  white-space: nowrap;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.divider-vertical {
+  width: 3px;
+  height: 24px;
+  background-color: #1a2b4c;
+  margin: 0 4px;
+  opacity: 0.3;
+}
+
+/* Standardized Icon/Tool Buttons */
+.tool-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border: 2px solid #1a2b4c;
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  color: #1a2b4c;
+  padding: 0;
+}
+.tool-btn:hover {
+  background-color: #f0f6ff;
+}
+.tool-btn.active {
+  background-color: #ffdf85;
+  box-shadow: 1px 1px 0 #1a2b4c;
+}
+.tool-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   SHAPES OVERLAY (TOUCHING THE NAVBAR FLUSH)
+   ========================================================================== */
+
+.shapes-overlay-dropdown {
+  position: absolute;
+  z-index: 1000;
+  display: flex;
+  padding: 4px;
+  gap: 4px;
+  background: #ffffff;
+  border: 3px solid #1a2b4c;
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 #1a2b4c;
+}
+
+/* Positions it perfectly over the canvas frame grid */
+.mobile-canvas-dropdown {
+  top: 6px; 
+  left: 118px; 
+}
+
+/* Desktop layout override: pushes it to line up under the sidebar options if open */
+@media (min-width: 1024px) {
+  .mobile-canvas-dropdown {
+    top: 54px;
+    left: 16px;
+  }
+}
+
+/* ==========================================================================
+   WORKSPACE & CENTRAL CANVAS
+   ========================================================================== */
+.workspace {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 3px solid #1a2b4c;
+  overflow: hidden;
+  position: relative;
+  min-height: 0;
+}
+
+.canvas-border-box {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas {
+  display: block;
+}
+
+/* ==========================================================================
+   FULL-WIDTH FIGMA-STYLE INSPECTOR BAR (BOTTOM OVERLAY)
+   ========================================================================== */
+.figma-inspector {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px; /* Spans across entire horizontal viewport minus margins */
+  background-color: #ffffff;
+  border: 3px solid #1a2b4c;
+  border-radius: 12px;
+  box-shadow: 2px 2px 0 #1a2b4c;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 999;
+}
+
+.inspector-left-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Styled Editable Numeric Dimension Fields (W / H) */
+.inspector-input-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #555;
+  background: #f0f4fa;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid #c3d4ee;
+}
+
+.inspector-input-field input {
+  width: 45px;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  color: #1a2b4c;
+  font-size: 0.75rem;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.inspector-input-field input:focus {
+  outline: none;
+  background: #ffffff;
+  border-radius: 3px;
+}
+
+.inspector-input-field input::-webkit-outer-spin-button,
+.inspector-input-field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.inspector-input-field input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* ==========================================================================
+   COLOR DIALOG FLIPPED LEFT OVERLAY (PREVENT OUT-OF-BOUNDS CLIPPING)
+   ========================================================================== */
+.popover-dialog {
+  position: absolute;
+  bottom: 100%; /* Opens ABOVE the button container */
+  left: 50%;    /* Positions the left edge at the horizontal halfway mark of the button */
+  transform: translateX(-50%); /* Shifts the popover back by half its own width to center it perfectly */
+  margin-bottom: 12px; /* Buffer space to keep it clear of the inspector box and borders */
+  background: white;
+  border: 3px solid #1a2b4c;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 2px 2px 0 #1a2b4c;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+}
+
+.popover-dialog h4 {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #1a2b4c;
+}
+
+.popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+/* Explicit scaling for internal input elements */
+.popover-dialog input[type="color"] {
+  width: 100%;
+  height: 32px;
+  border: 2px solid #1a2b4c;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   DESKTOP RESPONSIVE GRID LAYOUT (STACKED HORIZONTALLY)
+   ========================================================================== */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  padding: 6px;
+  gap: 6px;
+  position: relative;
+}
+
+.workspace-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+
+/* Large-Screen Vector Design Elements */
+.desktop-label {
+  display: none;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #a3b8cc;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.desktop-section-divider {
+  display: none;
+  border-top: 2px dashed #c3d4ee;
+  margin: 14px 0;
+}
+
+@media (min-width: 1024px) {
+  .main-container {
+    padding: 0;
+    gap: 0;
+  }
+
+  .workspace-wrapper {
+    flex-direction: row; /* Main layout stacked horizontally on desktop */
+    padding: 12px;
+    gap: 12px;
+    background-color: #f4f7fc;
+  }
+
+  /* Reveal structural style elements */
+  .desktop-label {
+    display: block;
+  }
+  
+  .desktop-section-divider {
+    display: block;
+  }
+
+  /* Fixed Desktop Left/Right Side Panel Containers */
+  .desktop-side-panel {
+    width: 240px;
+    background: #ffffff;
+    border: 3px solid #1a2b4c;
+    border-radius: 12px;
+    box-shadow: 3px 3px 0 #1a2b4c;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  .workspace {
+    flex: 1;
+    position: relative;
+    border-radius: 12px;
+  }
+
+  /* Match bottom inspector panel spacing to desktop inner padding margins */
+  .figma-inspector {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+  }
+
+  /* Fallback mobile layouts are bypassed entirely */
+  .sub-toolbar {
+    display: none;
+  }
+}
+
+/* Native Tooltips */
+[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a2b4c;
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   ADDITIONS AND CORRECTIONS FOR game.css
+   ========================================================================== */
+
+/* Fix Desktop text breaking and wrapping weirdly out of the layout box */
+.desktop-action-row {
+  width: 100% !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding: 0 12px !important;
+  gap: 10px !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  overflow: hidden;
+}
+
+.desktop-action-row span {
+  white-space: nowrap;
+}
+
+/* Ensure navbar style behaves consistently across positions */
+.top-navbar {
+  width: 100%;
+  border-bottom: 3px solid #1a2b4c !important;
+}
+
+/* Hide / Display helpers based on simple media matching */
+@media (max-width: 1023px) {
+  .lg\:flex.hidden {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:hidden {
+    display: none !important;
+  }
+}
+
+.color-popover {
+  position: absolute;
+  bottom: 100%; /* Positions it directly above the toolbar */
+  right: 0;      /* Aligns it to the left edge relative to the right boundary */
+  margin-bottom: 8px;
+  z-index: 50;
+}

@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Kavoon&display=swap');
+
+.landing-page {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f2f7ff;
+    font-family: "Kavoon", system-ui;
+    background-image:
+        linear-gradient(45deg, #e8f1ff 25%, transparent 25%),
+        linear-gradient(-45deg, #e8f1ff 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e8f1ff 75%),
+        linear-gradient(-45deg, transparent 75%, #e8f1ff 75%);
+    background-size: 30px 30px;
+    background-position: 0 0, 0 15px, 15px -15px, -15px 0;
+    box-sizing: border-box;
+    padding: 16px;
+}
+
+/* Card layout scales dynamically: 450px on desktop, 85% on tablet, 95% on mobile */
+.landing-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #f4f8ff;
+    align-items: center;
+    border-radius: 16px;
+    border: 2px solid #1a2b4c;
+    box-shadow: 3px 3px 0 #1a2b4c;
+    padding: 24px 16px;
+    gap: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 450px;
+    box-sizing: border-box;
+}
+
+.landing-title {
+    width: 100%;
+    margin: 0;  
+    padding: 0;
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.landing-description {
+    padding: 0;
+    margin: 0;
+    font-size: 1.1rem;
+    color: #1a2b4c;
+    line-height: 1.4;
+}
+
+.icon, .title {
+    margin: 0 4px;
+}
+
+/* Flex container for badges with auto-wrap for small viewports */
+.user-badge-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    margin-top: -8px;
+    margin-bottom: 8px;
+    width: 100%;
+}
+
+.badge-item {
+    background-color: #ffdf85;
+    border: 2px solid #1a2b4c;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1a2b4c;
+    white-space: nowrap;
+}
+
+.badge-streak {
+    background-color: #fee2e2;
+    border: 2px solid #ea580c;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #ea580c;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+/* Core buttons layouts */
+.landing-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+}
+
+.landing-actions .tool-btn {
+    flex: 1;
+}
+
+.tool-btn {
+  background: #ffffff;
+  border: 3px solid #1a2b4c;
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #1a2b4c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  transition: transform 0.1s, box-shadow 0.1s;
+  box-shadow: 2px 2px 0 #1a2b4c;
+}
+
+.tool-btn:disabled,
+.nav-btn:disabled {
+  background-color: lightgrey;
+  pointer-events: none;
+  transform: none !important;
+}
+
+.tool-btn:hover {
+  background-color: #ffdf85;
+}
+
+.tool-btn:active,
+.tool-btn.active {
+  background-color: #ffdf85;
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #1a2b4c;
+}
+
+.loading-text {
+    font-weight: 700;
+    color: #4a628a;
+}
+
+/* ==========================================================================
+   Media Queries: Tablet & Mobile Splash Adjustments
+   ========================================================================== */
+
+/* Tablet & Mobile Screens */
+@media (max-width: 600px) {
+    .landing-card {
+        max-width: 90%;
+        padding: 20px 14px;
+        gap: 16px;
+    }
+
+    .landing-title {
+        font-size: 1.7rem;
+    }
+
+    .landing-description {
+        font-size: 1rem;
+    }
+
+    /* Stack main action buttons vertically on smaller screens so the text does not wrap uglily */
+    .landing-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .landing-actions .tool-btn {
+        width: 100%;
+    }
+}
+
+/* Very Small Mobile Screens */
+@media (max-width: 380px) {
+    .landing-card {
+        max-width: 100%;
+    }
+
+    .badge-item, .badge-streak {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+}

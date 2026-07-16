@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Leaderboard Responsive Styles
+   ========================================================================== */
+
+/* Main layout wrapper */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header layout */
+.header-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.header-title {
+  color: #1a2b4c;
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.8rem;
+}
+
+/* Navigation tabs */
+.tabs-container {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.tab-btn {
+  flex: 1;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+/* List container */
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  width: 100%;
+}
+
+/* Entry Rows */
+.leaderboard-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f4f8ff;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid #1a2b4c;
+  box-shadow: 2px 2px 0 #1a2b4c;
+}
+
+.leaderboard-row.gold-medal {
+  background-color: #ffdf85;
+}
+
+.rank-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rank-num {
+  font-weight: 800;
+  font-size: 18px;
+  color: #1a2b4c;
+  width: 28px;
+}
+
+.username-txt {
+  font-weight: 700;
+  color: #1a2b4c;
+}
+
+.score-badge {
+  font-weight: 800;
+  color: #1a2b4c;
+}
+
+/* ==========================================================================
+   Media Queries: Tablet & Mobile Leaderboard
+   ========================================================================== */
+
+/* Tablets (landscape and portrait) */
+@media (max-width: 768px) {
+  .header-title {
+    font-size: 1.5rem;
+  }
+
+  .leaderboard-row {
+    padding: 10px 14px;
+  }
+}
+
+/* Mobile Screens */
+@media (max-width: 480px) {
+  .main-container {
+    padding: 12px;
+  }
+
+  .header-container {
+    margin-bottom: 16px;
+    gap: 8px;
+  }
+
+  .header-title {
+    font-size: 1.3rem;
+  }
+
+  .tabs-container {
+    gap: 8px;
+  }
+
+  .tab-btn {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .leaderboard-row {
+    padding: 8px 12px;
+  }
+
+  .rank-num {
+    font-size: 16px;
+    width: 20px;
+  }
+
+  .username-txt, .score-badge {
+    font-size: 13px;
+  }
+}
